@@ -22,8 +22,6 @@ pause 1
 
 child "En garde!"
 
-entity_unpause
-
 textbox false
 entity_walk_to collins 312 192
 entity_waitfor collins
