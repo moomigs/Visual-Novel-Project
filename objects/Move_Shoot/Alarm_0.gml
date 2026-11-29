@@ -1,4 +1,4 @@
-if warning != noone {
+if instance_exists(warning) {
 	instance_destroy(warning);
 }
 

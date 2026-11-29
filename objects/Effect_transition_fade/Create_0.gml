@@ -24,6 +24,11 @@ function fade_in(_seconds) {
 }
 
 function start(_seconds) {
+	var dialogue = instance_find(Obj_DialogueMaster, 0);
+	if dialogue != noone and dialogue.goingto != -1 {
+		transition();
+		return;
+	}
 	seconds = _seconds;
 	auto_fadein = true;
 	fade_out(seconds);

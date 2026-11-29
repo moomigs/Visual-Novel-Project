@@ -21,5 +21,6 @@ dialoguemaster.file_name = "tutorial.txt";
 dialoguemaster.ended = function() {
 	
 };
+dialoguemaster.dont_freeze = true;
 dialoguemaster.go();
 dialoguemaster.unpause();

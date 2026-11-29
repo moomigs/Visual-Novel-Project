@@ -33,8 +33,9 @@ entity_walk_to collins 200 352
 c "You're a fool if you think you can stand against my blade!"
 
 textbox false
-
 goto_room Room_Tutorial
+
+node 1
 
 ### Fight child, beat child
 c "En garde."
@@ -85,10 +86,12 @@ pause 1
 
 g "You teach well. You must be a decent fighter."
 g "That's a valuable skill in this galaxy."
+
+node 2
+
 g "One round."
 c "..."
 c "You're on."
-
 
 ### Fight Gordon, beat Gordon, harder fight
 textbox false

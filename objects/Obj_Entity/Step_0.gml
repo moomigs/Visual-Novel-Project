@@ -3,15 +3,11 @@ var currently_moving = (velocity_x!=0 or velocity_y!=0);
 
 if can_move {
 	if is_player {
-		up = keyboard_check(ord("W"));
-		down = keyboard_check(ord("S"));
-		left = keyboard_check(ord("A"));
-		right = keyboard_check(ord("D"));
-		if !input_enabled {
-			up = false;
-			down = false;
-			left = false;
-			right = false;
+		if input_enabled {
+			up = keyboard_check(ord("W"));
+			down = keyboard_check(ord("S"));
+			left = keyboard_check(ord("A"));
+			right = keyboard_check(ord("D"));
 		}
 	}
 

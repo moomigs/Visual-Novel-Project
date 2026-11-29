@@ -39,8 +39,8 @@ background = noone;
 background_dissolving = 0;
 background_dissolving_final = 0;
 
-pan_to_x = camera_get_view_x(view_camera[0]);
-pan_to_y = camera_get_view_y(view_camera[0]);
+pan_to_x = noone;//camera_get_view_x(view_camera[0]);
+pan_to_y = noone;//camera_get_view_y(view_camera[0]);
 
 initial_viewport_subject = noone;
 
@@ -332,7 +332,9 @@ function next_line() {
 				}
 			}
 		} else if command == "goto_room" {
-			room_goto(asset_get_index(arguments[1]));
+			if skippingto == -1 and goingto == -1 {
+				room_goto(asset_get_index(arguments[1]));
+			}
 			
 			next_line();
 		} else if command == "skipto" {
@@ -381,9 +383,13 @@ function next_line() {
 			next_line();
 		} else if command == "waitfor" {
 			var arg1 = arguments[1];
-			paused = true;
-			variable_waitfor = arg1;
-			alarm_set(6, 5);
+			if skippingto == -1 and goingto == -1 {
+				paused = true;
+				variable_waitfor = arg1;
+				alarm_set(6, 5);
+			} else {
+				next_line();
+			}
 		} else if command == "goto" {
 			if goingto == -1 {
 				var arg = arguments[1];
@@ -427,9 +433,13 @@ function next_line() {
 			var arg2 = 1;
 			if array_length(arguments) > 2 {
 				arg2 = real(arguments[2]);
-			}
-			if scene != noone {
-				scene.alarm[arg1] = arg2;
+				if scene != noone {
+					scene.alarm[arg1] = arg2;
+				}
+			} else {
+				with scene {
+					event_perform(ev_alarm, arg1);
+				}
 			}
 			
 			next_line();
@@ -474,7 +484,12 @@ function next_line() {
 			var arg2 = real(arguments[2]);
 			var arg3 = real(arguments[3]);
 			var entity = variable_instance_get(scene, arg1);
-			entity.move_to(arg2, arg3);
+			if skippingto == -1 and goingto == -1 {
+				entity.move_to(arg2, arg3);
+			} else {
+				entity.x = arg2;
+				entity.y = arg3;
+			}
 			
 			next_line();
 		} else if command == "entity_walk" {
@@ -482,7 +497,12 @@ function next_line() {
 			var arg2 = real(arguments[2]);
 			var arg3 = real(arguments[3]);
 			var entity = variable_instance_get(scene, arg1);
-			entity.move_to_relative(arg2, arg3);
+			if skippingto == -1 and goingto == -1 {
+				entity.move_to_relative(arg2, arg3);
+			} else {
+				entity.x = entity.x+arg2;
+				entity.y = entity.y+arg3;
+			}
 			
 			next_line();
 		} else if command == "entity_turn" {
@@ -495,10 +515,14 @@ function next_line() {
 		} else if command == "entity_waitfor" {
 			var arg1 = arguments[1];
 			var entity = variable_instance_get(scene, arg1);
-			if entity.moving_to {
-				paused = true;
-				entity_waitingfor = entity;
-				alarm_set(4, 1);
+			if skippingto == -1 and goingto == -1 {
+				if entity.moving_to {
+					paused = true;
+					entity_waitingfor = entity;
+					alarm_set(4, 1);
+				} else { next_line(); }
+			} else {
+				next_line();
 			}
 		} else if command == "entity_setsprite" {
 			var arg1 = arguments[1];
@@ -523,10 +547,14 @@ function next_line() {
 		} else if command == "entity_waitfor_battle" {
 			var arg1 = arguments[1];
 			var entity = variable_instance_get(scene, arg1);
-			paused = true;
-			global.dialogueSkipping = false;
-			entity_waitingfor_battle = entity;
-			alarm_set(5, 5);
+			if skippingto == -1 and goingto == -1 {
+				paused = true;
+				global.dialogueSkipping = false;
+				entity_waitingfor_battle = entity;
+				alarm_set(5, 5);
+			} else {
+				next_line();
+			}
 		} else if command == "entity_pause" {
 			pause();
 			next_line();
@@ -584,5 +612,4 @@ function pause() {
 
 function unpause() {
 	global.entity_pause = false;
-	dont_freeze = true;
 }

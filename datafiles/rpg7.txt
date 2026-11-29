@@ -7,6 +7,9 @@ name g Gordon
 name p Phoebe
 name r Rey
 
+entity_unpause
+player_enable
+
 ### First hit on the player:
 #c "What? She's using stun?"
 #textbox false

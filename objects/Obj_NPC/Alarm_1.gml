@@ -1,4 +1,4 @@
-if not freeze {
+if not freeze and not global.entity_pause {
 	up = random(1)>0.5;
 	down = random(1)>0.5;
 	left = random(1)>0.5;

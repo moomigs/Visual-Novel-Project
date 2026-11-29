@@ -84,7 +84,7 @@ if hp == 0 {
 		}
     }
 }
-if battle_target == noone {
+if free and battle_target == noone {
 	battle_state = "idle";
 	lock_direction = false;
 	movespeed_alpha = 1;

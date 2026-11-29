@@ -7,7 +7,7 @@ new_title press_left Press Left
 new_title hold_down Hold Down
 new_title hold_right Hold Right
 new_title press_up Press Up
-new_title waitforsignal Wait for signal and press down
+new_title waitforsignal Wait for signal and press Shift
 
 title_setpos press_shift 0 0.3
 title_setpos press_left 0 0.3
@@ -21,6 +21,8 @@ player_disable
 pause 1
 
 child "En garde!"
+
+entity_unpause
 
 textbox false
 entity_walk_to collins 312 192

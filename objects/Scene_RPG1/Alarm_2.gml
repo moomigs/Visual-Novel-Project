@@ -19,7 +19,12 @@ fade.transition = function(){
 	gordon.image_alpha = 1;
 	gordon.ignore_collision = true;
 	gordon.can_die = false;
-	gordon.max_health = 175;
-	gordon.hp = 175;
+	gordon.max_health = 250;
+	gordon.hp = 250;
 }
-fade.start(1);
+if dialoguemaster.goingto != -1 {
+	fade.transition();
+	return;
+} else {
+	fade.start(1);
+}

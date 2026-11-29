@@ -9,10 +9,9 @@ fade_effect = instance_create_depth(0, 0, 0, Effect_transition_fade);
 dialoguemaster = instance_create_depth(x, y, -2, Obj_DialogueMaster);
 dialoguemaster.set_scene(self);
 dialoguemaster.file_name = "rpg7.txt";
-dialoguemaster.ended = function() {
-	
-};
+dialoguemaster.ended = function() { };
 dialoguemaster.go();
+dialoguemaster.dont_freeze = true;
 dialoguemaster.unpause();
 
 new_player.max_health = 100; new_player.hp = 100;

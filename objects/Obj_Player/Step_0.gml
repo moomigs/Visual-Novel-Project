@@ -1,6 +1,6 @@
 event_inherited();
 
-if !attacking and !freeze and can_defend {
+if !attacking and !freeze and can_defend and !global.entity_pause {
 	defending = keyboard_check(vk_lshift);
 	if defending {
 		if facing == "down" {
@@ -48,3 +48,4 @@ if tutorial_interact and not freeze {
 if gem_cooldown > 0 {
 	gem_cooldown -= 1;
 }
+heavy_cooldown = max(heavy_cooldown - 1, 0);
