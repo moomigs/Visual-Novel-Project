@@ -13,7 +13,10 @@ if current_line != -1 {
 }
 
 if background_dissolving_final > 0 {
-	var lay_top = layer_get_id("Background_Top");
+	var lay_top = layer_get_id("Background");
+	if (lay_top == -1) {
+	    lay_top = layer_get_id("Background_Top");
+	}
 	var back_top = layer_background_get_id(lay_top);
 	layer_background_alpha(back_top, background_dissolving / background_dissolving_final);
 	background_dissolving ++;

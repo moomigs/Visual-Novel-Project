@@ -1,3 +1,5 @@
+name ct  
+
 loop_sound m_entering_the_void
 dissolve spr_bg_shipnight 2
 

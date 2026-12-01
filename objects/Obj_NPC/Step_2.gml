@@ -16,7 +16,8 @@ and battle_target.hp > 0 {
 	}
 	
 	if battle_state == "attack" {
-		if point_distance(x, y, battle_target.x, battle_target.y) <= battle_attack_distance {
+		var dist = point_distance(x, y, battle_target.x, battle_target.y)
+		if dist <= battle_attack_distance {
 			//attack!!!!! or defend???
 			if random(10) >= 7 {
 				move_stop();
@@ -36,9 +37,9 @@ and battle_target.hp > 0 {
 				//alarm_set(4, attack_postcooldown);
 				
 				var random_attack = irandom_range(0, 2);
-				if abs(battle_target.x - x) <= 12 or abs(battle_target.y - y) <= 12 {
-					random_attack = irandom_range(0, 3);
-				}
+				//if (abs(battle_target.x - x) <= 12 or abs(battle_target.y - y) <= 12) {
+				//	random_attack = irandom_range(0, 3);
+				//}
 				var attack = instance_create_depth(x, y, depth, array_get(battle_attacks, random_attack));
 				attack.mover = self;
 				attack.set_direction(direction);

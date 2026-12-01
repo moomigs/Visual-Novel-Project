@@ -137,6 +137,15 @@ function move_stop() {
 	moving_to = false;
 }
 
+function stop() {
+	move_stop();
+	up = false;
+	down = false;
+	right = false;
+	left = false;
+	moving_to = false;
+}
+
 function face_direction(d) {
 	if d == "up" then direction = 90 facing = d;
 	if d == "down" then direction = 270 facing = d;

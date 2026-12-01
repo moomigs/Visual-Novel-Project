@@ -1,6 +1,8 @@
 instance_destroy(new_player);
 
-instance_destroy(rpg6_1_wall1);
+with(Obj_Wall) {
+	instance_destroy();
+}
 
 collins = instance_create_depth(648, 360, 0, Obj_Entity_Collins);
 gordon = instance_create_depth(288, 312, 0, Obj_Entity_Gordon);

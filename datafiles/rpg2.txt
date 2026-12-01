@@ -56,8 +56,6 @@ g "Good thing you can fight, eh kid?"
 
 stop_sound m_royal_mischief 3
 
-loop_sound m_neural_net_nightmare
-
 ### transition to new room
 textbox false
 goto_room Room_RoboDungeon

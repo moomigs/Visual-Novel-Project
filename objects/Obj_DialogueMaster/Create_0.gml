@@ -85,6 +85,7 @@ function next_line() {
 			var bg = asset_get_index(arg);
 		
 			var lay_id = layer_get_id("Background_Top") or layer_get_id("Background");
+			layer_background_stretch(layer_background_get_id(lay_id), true);
 			var back_top = layer_background_get_id(lay_id);
 			layer_background_alpha(back_top, 1);
 			layer_background_blend(back_top, c_white);
@@ -96,22 +97,30 @@ function next_line() {
 			var arg_time = real(arguments[2]);
 			var bg = asset_get_index(arg);
 			
-			var lay_top = layer_get_id("Background_Top") or layer_get_id("Background");
+			var lay_top = layer_get_id("Background");
+			if (lay_top == -1) {
+			    lay_top = layer_get_id("Background_Top");
+			}
 			var lay_bottom = layer_get_id("Background_Bottom");
 			if not lay_bottom {
 				lay_bottom = layer_create(200, "Background_Bottom");
 				var _bg_element = layer_background_create(lay_bottom, noone);
-				layer_background_stretch(_bg_element, true);
 			}
 			
 			var back_top = layer_background_get_id(lay_top);
 			var back_bottom = layer_background_get_id(lay_bottom);
 			
+			layer_background_stretch(back_top, true);
+			layer_background_stretch(back_bottom, true);
+			
 			if layer_background_get_sprite(back_top) != -1 {
-				layer_background_alpha(back_bottom, 1);
 				layer_background_blend(back_bottom, c_white);
 				layer_background_sprite(back_bottom, layer_background_get_sprite(back_top));
+			} else {
+				layer_background_blend(back_bottom, c_black);
+				layer_background_sprite(back_bottom, noone);
 			}
+			layer_background_alpha(back_bottom, 1);
 			
 			layer_background_alpha(back_top, 0);
 			layer_background_blend(back_top, c_white);
@@ -201,6 +210,9 @@ function next_line() {
 		} else if command == "loop_sound" {
 			var arg = arguments[1];
 			var sound = asset_get_index(arg);
+			if audio_sound_get_gain(sound) < .01 {
+				audio_stop_sound(sound);
+			}
 			if !audio_is_playing(sound) {
 				var fade = 0;
 				if array_length(arguments)>2 {
@@ -244,8 +256,11 @@ function next_line() {
 		} else if command == "stop_sound" {
 			var arg = arguments[1];
 			var sound = asset_get_index(arg);
-			var fade = real(arguments[2]);
-			audio_sound_gain(sound, 0, fade*1000);
+			var fade = 0;
+			if array_length(arguments > 2) {
+				fade = real(arguments[2]);
+				audio_sound_gain(sound, 0, fade*1000);
+			}
 			if skippingto != -1 or goingto != -1 or fade == 0 {
 				audio_stop_sound(sound);
 			} else {
@@ -555,6 +570,11 @@ function next_line() {
 			} else {
 				next_line();
 			}
+		} else if command == "entity_stop" {
+			var arg1 = arguments[1];
+			var entity = variable_instance_get(scene, arg1);
+			entity.stop();
+			next_line();
 		} else if command == "entity_pause" {
 			pause();
 			next_line();

@@ -66,12 +66,12 @@ if _nHits > 0 {
 				}
 			}
 			if blocked == false and inst.object_index != Obj_Player and inst.battle_target != noone {
-				if random(1) > 0.17 {
+				if random(1) > 0.25 {
 					//auto block
 					var slash = instance_create_depth(inst.x, inst.y, inst.depth, Move_Slash);
 					slash.mover = inst;
 					slash.set_direction(inst.direction);
-					if random(1) > 0.33 {
+					if random(1) > 0.44 {
 						slash.go(inst.direction);
 						blocked = true;
 						blocked_x = inst.x;
