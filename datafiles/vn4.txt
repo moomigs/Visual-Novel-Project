@@ -199,7 +199,6 @@ c "It's my last name."
 r "Ohhh!"
 r "I don't have a last name!"
 c "Okay?"
-nar Inside
 g "Now listen here, robo."
 r "Listening!"
 g "You go here. No bedroom."

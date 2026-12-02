@@ -134,7 +134,7 @@ c "You're too young to have your neuro-lace..."
 child "Show me!"
 c "Alright."
 c "Normally you need brain enhancements to block pistol shots."
-c "I'll throw one your way. Swing to try and block it."
+c "I'll throw one your way. Try and block it."
 
 entity_setsprite child spr_Player_left_defending
 child "I'm ready!"

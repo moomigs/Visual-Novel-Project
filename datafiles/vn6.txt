@@ -7,7 +7,6 @@ name bar Bartender
 name ri Richard
 name ? ???
 
-nar A burly man sat next to Gordon speaks up. Switch to anime art
 ? "You want the Blood Gem?"
 ? "I can tell you where it is."
 bar "Richard—!"

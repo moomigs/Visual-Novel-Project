@@ -13,8 +13,6 @@ pause 4
 
 loop_sound m_alien_artifact
 
-nar Whatever the ruins contain, it will eventually lead to a chamber with a gem on a pedestal.
-
 g "Is this it?"
 p "There's gotta be traps. This looks too easy."
 g "Hey kid?"
@@ -33,8 +31,7 @@ p "What's wrong?"
 c "..."
 g "Just grab it already."
 ? "It is yours."
-nar Collins hesitantly takes the gem, which bursts into light until it vanishes.
-
+ct I take it.
 
 stop_sound m_alien_artifact 2
 
@@ -49,7 +46,6 @@ pause 2
 textbox true
 
 c "Guys?"
-nar Show Gordon and Phoebe glaring.
 c "I..."
 ct Phoebe walks up to me and gently grabs my face.
 p "Look up."

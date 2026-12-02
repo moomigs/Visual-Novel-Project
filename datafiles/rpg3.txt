@@ -12,7 +12,6 @@ entity_turn phoebe up
 
 entity_setsprite collins spr_Player_backward
 
-nar Door opens
 pause 1
 robo "Finally."
 
