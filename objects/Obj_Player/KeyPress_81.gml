@@ -1,6 +1,6 @@
 if gem_cooldown > 0 { return; }
 if variable_global_exists("gem_power") and global.gem_power == true and attacking_disabled == false and not freeze {
-	audio_play_sound(snd_gempush, 1, false, 1.5);
+	audio_play_sound(snd_gempush, 1, false, 2.5);
 	gem_cooldown = gem_rate;
 	with(Obj_NPC) {
 		if friendly { continue; }

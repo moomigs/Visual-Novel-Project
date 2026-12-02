@@ -15,6 +15,6 @@ dialoguemaster.dont_freeze = true;
 dialoguemaster.unpause();
 
 new_player.max_health = 100; new_player.hp = 100;
-vampire.max_health = 3000; vampire.hp = 3000;
+vampire.max_health = 400; vampire.hp = 400;
 
 vampire.start_battle(new_player);

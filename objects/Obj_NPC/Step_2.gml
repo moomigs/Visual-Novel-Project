@@ -69,19 +69,23 @@ and battle_target.hp > 0 {
 	
 	battle_state_tick ++;
 }
-if hp == 0 {
+if hp <= 0 {
 	battle_target = noone;
+	free = true;
 } else {
 	if battle_target != noone and not instance_exists(battle_target) {
 		battle_target = noone;
+		free = true;
 	}
 	if battle_target != noone and instance_exists(battle_target) and battle_target.hp <= 0 {
 		battle_target = noone;
+		free = true;
 	}
 	if instance_exists(leader) {
 		var enemy = instance_nearest(leader.x, leader.y, Obj_Robot);
 		if enemy != noone and enemy.battle_target == leader and battle_target == noone {
 			start_battle(enemy);
+			free = false;
 		}
     }
 }

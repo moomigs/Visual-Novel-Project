@@ -4,9 +4,13 @@ name g Gordon
 name p Phoebe
 name robo Robot
 
+player_disable
+
 entity_turn collins up
 entity_turn gordon up
 entity_turn phoebe up
+
+entity_setsprite collins spr_Player_backward
 
 nar Door opens
 pause 1
@@ -26,6 +30,8 @@ c "Powers?? I don't know how to use them!"
 g "Now's a great time to learn!"
 
 textbox false
+entity_freesprite collins
+player_enable
 trigger 2
 
 ### Fighting starts and they fight their way out of the ruins against a swarm of enemies
