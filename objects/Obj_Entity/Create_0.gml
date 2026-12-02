@@ -85,6 +85,7 @@ function damage(n, from=noone, heavy=false) {
 ///       Ignores other entities that share the same "friendly" value and have can_move == true.
 ///       Always collides with non-entity Obj_Solid instances (walls, etc.).
 ///       Clamps sliding speed so diagonal movement does not accelerate along flat walls.
+///       Also pops out of any entities it is currently stuck inside.
 function entity_move_and_collide(_dx, _dy, _num_iterations = 4, _xoff = 0, _yoff = 0, _max_x_move = undefined, _max_y_move = undefined)
 {
     // Prevent diagonal wall-slide speed boost
@@ -117,7 +118,56 @@ function entity_move_and_collide(_dx, _dy, _num_iterations = 4, _xoff = 0, _yoff
         }
     }
 
-    // Pass the filtered list of instance IDs (walls are always present)
+    // ---------- Unstuck / pop-out ----------
+    // If we are currently overlapping any collider we should hit, push ourselves out
+    var _max_push = 20; // max pixels to try pushing
+    var _push_step = 1;
+
+    for (var i = 0; i < array_length(_colliders); i++)
+    {
+        var _other = _colliders[i];
+        if (!instance_exists(_other)) continue;
+
+        if (place_meeting(x, y, _other))
+        {
+            // Direction away from the other entity (or random if perfectly overlapping)
+            var _dir = point_direction(_other.x, _other.y, x, y);
+            if (_dir == 0 && abs(x - _other.x) < 1 && abs(y - _other.y) < 1)
+            {
+                _dir = irandom(359);
+            }
+
+            var _steps = 0;
+            while (place_meeting(x, y, _other) && _steps < _max_push)
+            {
+                x += lengthdir_x(_push_step, _dir);
+                y += lengthdir_y(_push_step, _dir);
+                _steps++;
+            }
+
+            // Optional: if still stuck after max push, try a few cardinal directions
+            if (place_meeting(x, y, _other))
+            {
+                var _dirs = [0, 90, 180, 270];
+                for (var d = 0; d < 4 && place_meeting(x, y, _other); d++)
+                {
+                    var _try_dir = _dirs[d];
+                    var _saved_x = x;
+                    var _saved_y = y;
+                    x += lengthdir_x(_max_push, _try_dir);
+                    y += lengthdir_y(_max_push, _try_dir);
+                    if (place_meeting(x, y, _other))
+                    {
+                        x = _saved_x;
+                        y = _saved_y;
+                    }
+                }
+            }
+        }
+    }
+    // ---------- End unstuck ----------
+
+    // Now do the normal movement
     return move_and_collide(_dx, _dy, _colliders, _num_iterations, _xoff, _yoff, _max_x_move, _max_y_move);
 }
 

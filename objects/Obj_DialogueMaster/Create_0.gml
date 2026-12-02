@@ -257,7 +257,7 @@ function next_line() {
 			var arg = arguments[1];
 			var sound = asset_get_index(arg);
 			var fade = 0;
-			if array_length(arguments > 2) {
+			if array_length(arguments) > 2 {
 				fade = real(arguments[2]);
 				audio_sound_gain(sound, 0, fade*1000);
 			}
