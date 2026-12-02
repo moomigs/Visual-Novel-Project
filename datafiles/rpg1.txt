@@ -5,14 +5,13 @@ name c Collins
 name child Child
 name g Gordon
 
-nar Back alley
+c "I'm taking my break!"
 
 entity_unpause
 
 entity_speed collins 4
 entity_walk_to collins 160 352
 
-c "I'm taking my break!"
 c "..."
 
 loop_sound m_the_beast

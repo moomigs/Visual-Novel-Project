@@ -18,7 +18,6 @@ g "Says a lot about a man."
 c "Added. I'll show you."
 nar A single, modest picture of Collins' parents appears on the wall.
 g "..."
-nar Gordon smiles.
 g "Very nice."
 g "I can tell they were good people. They raised a good kid."
 c "They..."

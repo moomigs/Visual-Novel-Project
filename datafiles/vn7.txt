@@ -20,8 +20,6 @@ ri "Careful, son."
 loop_sound m_nova_nexus
 #play_sound snd_boom
 
-nar Show girl brushing her hair back, her lips parted to show fangs.
-
 ri "She's a Vampire."
 ri "She traded her humanity for eternal life."
 ri “And she’s a threat.”

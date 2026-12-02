@@ -8,7 +8,6 @@ entity_turn collins up
 entity_turn gordon up
 entity_turn phoebe up
 
-nar Door opens
 pause 1
 robo "Finally."
 
