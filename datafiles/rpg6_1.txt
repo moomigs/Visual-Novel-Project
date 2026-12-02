@@ -11,44 +11,60 @@ name villager Villager
 
 stop_sound m_chilling_whispers 3
 
-pause 3
-
 loop_sound m_shooter_synthwave5
 
-trigger 1
 textbox false
 entity_unpause
 player_enable
 
-#pause 5
-#textbox true
-#entity_pause
-#ri "Your body knows what to do."
-#ri "Command it."
-#entity_unpause
-#textbox false
+entity_pause
+player_disable
+textbox true
+ri "Your body knows what to do."
+ri "Command it."
+entity_unpause
+player_enable
+textbox false
 
-#pause 8
-#textbox true
-#entity_pause
-#ri "The Gem obeys certainty."
-#ri "Your abilities are telekinetic. So think of what you can do with that."
-#entity_unpause
-#textbox false
+trigger 5
+pause 0.25
+waitfor robots_defeated
 
-#pause 8
-#textbox true
-#entity_pause
-#ri "Push. Pull. Move objects to your advantage."
-#entity_unpause
-#textbox false
+entity_pause
+player_disable
+textbox true
+ri "The Gem obeys certainty."
+ri "Your abilities are telekinetic. So think of what you can do with that."
+entity_unpause
+player_enable
+textbox false
 
-#pause 8
-#textbox true
-#entity_pause
-#ri "Good."
-#entity_unpause
-#textbox false
+trigger 6
+pause 0.25
+waitfor robots_defeated
+
+entity_pause
+player_disable
+textbox true
+ri "Push. Pull. Move objects to your advantage."
+entity_unpause
+player_enable
+textbox false
+
+trigger 7
+pause 0.25
+waitfor robots_defeated
+
+entity_pause
+player_disable
+textbox true
+ri "Good."
+entity_unpause
+player_enable
+textbox false
+
+trigger 8
+pause 0.25
 
 waitfor robots_defeated
 entity_stop richard

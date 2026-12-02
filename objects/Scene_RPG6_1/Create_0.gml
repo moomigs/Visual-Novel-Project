@@ -8,6 +8,7 @@ richard = instance_find(Obj_Entity_Richard, 0);
 
 robots_defeated = false;
 robots = 6;
+seconds_per_robot = 8;
 //alarm_set(1, 1);
 
 new_player = instance_find(Obj_Player, 0);

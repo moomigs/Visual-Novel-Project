@@ -58,6 +58,7 @@ if _nHits > 0 {
 			if not blocked {
 				with(Move_Slash) {
 					if mover != noone and not instance_exists(mover) { continue; }
+					if mover.friendly == other.mover.friendly { continue; }
 					if mover.id == other.inst and ((current_time/1000)-_time)<winddown {
 						other.blocked = true;
 						other.blocked_x = mover.x;
@@ -65,7 +66,7 @@ if _nHits > 0 {
 					}
 				}
 			}
-			if blocked == false and inst.object_index != Obj_Player and inst.battle_target != noone {
+			if blocked == false and inst.object_index != Obj_Player and inst.friendly != mover.friendly and inst.battle_target != noone {
 				if random(1) > 0.25 {
 					//auto block
 					var slash = instance_create_depth(inst.x, inst.y, inst.depth, Move_Slash);
