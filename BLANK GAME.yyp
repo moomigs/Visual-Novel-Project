@@ -445,8 +445,8 @@
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
-    {"roomId":{"name":"Room_RPG_6","path":"rooms/Room_RPG_6/Room_RPG_6.yy",},},
     {"roomId":{"name":"Room_StartMenu","path":"rooms/Room_StartMenu/Room_StartMenu.yy",},},
+    {"roomId":{"name":"Room_RPG_6","path":"rooms/Room_RPG_6/Room_RPG_6.yy",},},
     {"roomId":{"name":"Room_RPG_4","path":"rooms/Room_RPG_4/Room_RPG_4.yy",},},
     {"roomId":{"name":"Room_VN_4","path":"rooms/Room_VN_4/Room_VN_4.yy",},},
     {"roomId":{"name":"Room_RPG_6_1","path":"rooms/Room_RPG_6_1/Room_RPG_6_1.yy",},},

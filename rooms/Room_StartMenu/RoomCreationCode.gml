@@ -11,8 +11,10 @@ global.game_settings = {
 		"Volume": 0.5
 	},
 	booleans: {
-		"Fullscreen": false
+		"Fullscreen": true
 	}
 };
 
 audio_master_gain(global.game_settings.sliders[$"Volume"]);
+window_set_fullscreen(true);
+display_set_gui_size(display_get_width(), display_get_height());
