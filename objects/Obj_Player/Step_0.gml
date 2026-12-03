@@ -41,6 +41,7 @@ if tutorial_interact and not freeze {
 			";
 			dialoguemaster.dont_freeze = true;
 			dialoguemaster.go();
+			dialoguemaster.unpause();
 		}
 	}
 }

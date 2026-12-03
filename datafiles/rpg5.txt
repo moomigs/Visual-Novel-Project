@@ -3,7 +3,6 @@ name p Phoebe
 name g Gordon
 name r Rey
 
-stop_sound m_shenanigans
 loop_sound m_shenanigans
 
 ### All four crew members walk on screen. Phoebe turns to face Rey

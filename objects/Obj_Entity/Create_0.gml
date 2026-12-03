@@ -99,6 +99,7 @@ function entity_move_and_collide(_dx, _dy, _num_iterations = 4, _xoff = 0, _yoff
     with (Obj_Solid)
     {
         if (id == _me) continue;
+		if (!visible) continue; // Ignore invisible instances
 
         var _should_collide = true;
 

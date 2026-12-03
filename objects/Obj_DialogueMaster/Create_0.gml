@@ -211,6 +211,7 @@ function next_line() {
 			var arg = arguments[1];
 			var sound = asset_get_index(arg);
 			if audio_sound_get_gain(sound) < .01 {
+				audio_sound_gain(sound, 1);
 				audio_stop_sound(sound);
 			}
 			if !audio_is_playing(sound) {
@@ -622,8 +623,11 @@ function set_scene(scene_instance) {
 
 function go() {
 	initial_viewport_subject = camera_get_view_target(view_camera[0]);
-	global.entity_pause = true;
-	alarm_set(1, 10);
+	if not dont_freeze {
+		global.entity_pause = true;
+	}
+	//alarm_set(1, 10);
+	event_perform(ev_alarm, 1);
 }
 
 function pause() {
@@ -632,4 +636,9 @@ function pause() {
 
 function unpause() {
 	global.entity_pause = false;
+}
+
+if variable_global_exists("game_settings") {
+	typist.in(text_speed * global.game_settings.sliders[$"Text speed"]*1.2+0.35, 1);
+	text_scale = global.game_settings.sliders[$"Font size"]*0.5 + 0.5;
 }

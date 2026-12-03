@@ -107,6 +107,7 @@ c "I..."
 c "I won..."
 g "Yeah. You did."
 entity_freesprite gordon
+entity_turn gordon left
 g "You know something about those ruins."
 c "..."
 c "Maybe."

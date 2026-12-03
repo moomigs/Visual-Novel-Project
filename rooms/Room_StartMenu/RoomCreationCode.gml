@@ -14,3 +14,5 @@ global.game_settings = {
 		"Fullscreen": false
 	}
 };
+
+audio_master_gain(global.game_settings.sliders[$"Volume"]);
