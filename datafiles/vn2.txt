@@ -27,6 +27,7 @@ p "Let's stop wasting time."
 p "If he's lying, we turn around."
 
 dissolve spr_black 2
+pause 2
 
 ct Gordon takes a seat in the center chair.
 g "Welcome aboard!"
