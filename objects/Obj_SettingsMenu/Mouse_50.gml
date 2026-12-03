@@ -20,8 +20,9 @@ for (var i = 0; i < array_length(_keys); i++) {
 	y1 = _y+padding*3-padding/2-3;
 	x2 = _x+slider_size/2;
 	y2 = _y+padding*3+padding/2+3;
-	if mousex > x1 and mousex < x2 and mousey > y1 and mousey < y2 {
-		var nvalue = (mousex - x1) / (x2 - x1)
+	x_extra = padding*0.66;
+	if mousex > (x1-x_extra) and mousex < (x2+x_extra) and mousey > y1 and mousey < y2 {
+		var nvalue = clamp((mousex - x1) / (x2 - x1), 0, 1);
 		global.game_settings.sliders[$ _name] = nvalue;
 	}
 }

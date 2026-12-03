@@ -32,5 +32,5 @@ function start_battle(target) {
 }
 
 function start_wandering() {
-	alarm_set(1, random_range(60, 180));
+	alarm_set(1, random_range(30, 180));
 }

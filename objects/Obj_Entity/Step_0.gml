@@ -3,7 +3,7 @@ var currently_moving = (velocity_x!=0 or velocity_y!=0);
 
 if can_move {
 	if is_player {
-		if input_enabled {
+		if input_enabled and not freeze {
 			up = keyboard_check(ord("W"));
 			down = keyboard_check(ord("S"));
 			left = keyboard_check(ord("A"));

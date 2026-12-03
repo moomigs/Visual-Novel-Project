@@ -1,6 +1,7 @@
 alarm_set(1, 1);
 
 function interact() {
+	stop();
 	dialoguemaster = instance_create_depth(x, y, -2, Obj_DialogueMaster);
 	dialoguemaster.dialogue_code = @"
 		name loc Local

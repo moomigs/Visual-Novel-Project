@@ -25,6 +25,8 @@ close_button.close = function() {
 	instance_destroy();
 }
 
+//quit_button = instance_create_depth(view_width/2, view_height/2 + height/2 + 32, 0, Obj_Quit);
+
 function fullscreen(v) {
 	global.game_settings.booleans[$ "Fullscreen"] = v;
 	window_set_fullscreen(v);
