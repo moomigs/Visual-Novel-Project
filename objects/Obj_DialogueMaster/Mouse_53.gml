@@ -33,6 +33,7 @@ for (var i = 0; i < array_length(buttons); i++) {
 	
 	if mousex >= (button.x-sprite_get_xoffset(button.sprite_index)) and mousey >= (button.y-sprite_get_yoffset(button.sprite_index)) and mousex <= (button.x-sprite_get_xoffset(button.sprite_index)+button.sprite_width*button.image_xscale) and mousey <= (button.y-sprite_get_yoffset(button.sprite_index)+button.sprite_height*button.image_yscale) {
 		alternateInput = true;
+		if instance_exists(Obj_SettingsMenu) { continue; }
 		if variable_instance_get(button, "click") {
 			button.click();
 		}

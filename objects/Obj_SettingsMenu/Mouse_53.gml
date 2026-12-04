@@ -37,6 +37,7 @@ if not instance_exists(Obj_DialogueMaster) {
 		}
 	}
 }
-if mousex >= view_width/2 - 75 and mousey >= view_height/2 + height/2 - 30 - 15 and mousex < view_width/2 + 75 and mousey < view_height/2 + height/2 - 30 + 15 {
+if mousex >= (view_width/2 - 75) and mousey >= (view_height/2 + height/2 - 30 - 15) and mousex < (view_width/2 + 75) and (mousey < view_height/2 + height/2 - 30 + 15) {
+	show_debug_message("quit game");
 	game_end();
 }

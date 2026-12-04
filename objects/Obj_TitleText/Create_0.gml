@@ -4,9 +4,12 @@
 
 fade = 0;
 
+title_x = x;
+title_y = y;
+
 function set_position(_x, _y) {
-	x = display_get_gui_width()/2 + _x*display_get_gui_width()/2;
-	y = display_get_gui_height()/2 - _y*display_get_gui_height()/2;
+	title_x = _x;
+	title_y = _y;
 }
 function set_text(_text) {
 	text = scribble(_text);

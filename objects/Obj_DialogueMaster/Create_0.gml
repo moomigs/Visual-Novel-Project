@@ -295,15 +295,23 @@ function next_line() {
 			character.slide_y = arg_y;
 			
 			next_line();
-		} else if command == "set_face" {
-			var arg1 = arguments[1];
-			var arg2 = arguments[2];
+		} else if command == "set_pose" {
+			var arg1 = arguments[1]; //character name
+			var pose = real(arguments[2]);
+			var eyebrows = real(arguments[3]);
+			var eyes = real(arguments[4]);
+			var mouth = real(arguments[5]);
+			
 			var character = characters[$ arg1];
-			if arg2 == "default" {
-				character.face = -1;
-			} else {
-				character.face = asset_get_index(arg2);
-			}
+			character.sprite_index = asset_get_index(pose);
+			
+			//var arg2 = arguments[2];
+			//var character = characters[$ arg1];
+			//if arg2 == "default" {
+			//	character.face = -1;
+			//} else {
+			//	character.face = asset_get_index(arg2);
+			//}
 			
 			next_line();
 		} else if command == "set_alpha" {

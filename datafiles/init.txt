@@ -1,0 +1,23 @@
+name c Collins
+name g Gordon
+name p Phoebe
+name r Rey
+name ri Richard
+name f Fiber
+name man Man
+name woman Woman
+name bar Bartender
+name robo Robot
+name child Child
+name villager Villager
+name m Mayor
+name a Artensa
+name n Navigator
+name Man1 Man 1
+name Man2 Man 2
+name Man3 Man 3
+name ? ???
+name ct  
+name nar Narrator
+name both Both
+name loc Local

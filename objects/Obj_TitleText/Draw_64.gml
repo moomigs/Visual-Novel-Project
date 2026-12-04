@@ -1,4 +1,7 @@
 
+x = display_get_gui_width()/2 + title_x*display_get_gui_width()/2;
+y = display_get_gui_height()/2 - title_y*display_get_gui_height()/2;
+
 draw_set_alpha(alpha);
 draw_set_colour(c_white);
 draw_set_halign(fa_center);
