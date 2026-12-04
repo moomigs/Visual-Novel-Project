@@ -6,6 +6,13 @@ play_sound m_in_legends
 
 background spr_bg_galaxy
 
+new_character phoebe
+set_position phoebe 0 -.3
+set_sprite phoebe spr_p_body_normal
+set_face phoebe spr_p_eyes_open
+set_scale phoebe 0.25
+set_alpha phoebe 100 1
+
 pause 6
 
 new_title title1 [#EEE7D7][font_crawl]In the Third Epoch there roamed throughout the galaxy[/f][/c]
