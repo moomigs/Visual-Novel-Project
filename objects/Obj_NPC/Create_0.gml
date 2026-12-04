@@ -7,7 +7,7 @@ attack_postcooldown = 10;
 heavy_cooldown = 0;
 
 retreattime_min = 15;
-retreattime_max = 120;
+retreattime_max = 100;
 
 if variable_instance_exists(self, "defence") and defence == 1.0 {
 	attack_postcooldown = 1;
@@ -24,6 +24,7 @@ battle_charging = false;
 battle_state = "idle"; // attack, retreat, fatigued
 battle_state_tick = 0;
 battle_preferred_attack = noone;//Move_Slash;
+battle_defend = true;
 battle_will_defend = true;
 
 function start_battle(target) {

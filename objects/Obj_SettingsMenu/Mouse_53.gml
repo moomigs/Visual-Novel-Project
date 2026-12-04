@@ -33,6 +33,10 @@ if not instance_exists(Obj_DialogueMaster) {
 		close_button.close();
 		if x < 0 and y < 0 {
 			instance_destroy();
+			return;
 		}
 	}
+}
+if mousex >= view_width/2 - 75 and mousey >= view_height/2 + height/2 - 30 - 15 and mousex < view_width/2 + 75 and mousey < view_height/2 + height/2 - 30 + 15 {
+	game_end();
 }

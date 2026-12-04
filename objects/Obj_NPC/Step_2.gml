@@ -19,7 +19,7 @@ and battle_target.hp > 0 {
 		var dist = point_distance(x, y, battle_target.x, battle_target.y)
 		if dist <= battle_attack_distance {
 			//attack!!!!! or defend???
-			if random(10) >= 7 {
+			if random(10) >= 8 {
 				move_stop();
 				battle_state_tick = 0;
 				alarm_set(4, 1);
@@ -54,7 +54,7 @@ and battle_target.hp > 0 {
 		movespeed_alpha = 1;
 	} else if battle_state == "retreat" {
 		move_to_relative(x - battle_target.x, y - battle_target.y);
-		defending = battle_will_defend and (point_distance(x, y, battle_target.x, battle_target.y) <= battle_attack_distance);
+		defending = battle_defend and battle_will_defend and (point_distance(x, y, battle_target.x, battle_target.y) <= battle_attack_distance);
 		if defending {
 			if facing == "down" {
 				sprite_index = spr_Player_forward_defending;
