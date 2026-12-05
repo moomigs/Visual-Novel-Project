@@ -1,5 +1,5 @@
 menuVisible = false;
-active = true;
+active = false;
 mouse_hovering = false;
 
 function click() {

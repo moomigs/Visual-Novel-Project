@@ -1,2 +1,2 @@
-active = true;
+active = false;
 mouse_hovering = false;

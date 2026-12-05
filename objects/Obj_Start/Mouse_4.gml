@@ -14,7 +14,7 @@ with (Obj_MainMenuButton) { active = false; }
 with (Obj_Quit) { active = false; }
 
 clicked = true;
-with(Obj_MainTitle) {
+with(Obj_IsopodGames) {
 	audio_sound_gain(menu_music, 0, 3000);
 }
 with(Effect_transition_fade) {
