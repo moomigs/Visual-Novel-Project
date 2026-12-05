@@ -51,6 +51,10 @@ buttons = [];
 padding = 20;
 padding2 = 4;
 
+fade = 0;
+fade_goal = 0;
+fade_per_frame = 0;
+
 textbox_y = 0;
 
 function next_line() {
@@ -130,6 +134,20 @@ function next_line() {
 			background_dissolving = 0;
 		
 			next_line();
+		} else if command == "fade_out" {
+			var seconds = real(arguments[1]);
+			var frames = game_get_speed(gamespeed_fps) * seconds;
+			fade_per_frame = 1 / frames;
+			fade_goal = 1;
+			
+			next_line()
+		} else if command == "fade_in" {
+			var seconds = real(arguments[1]);
+			var frames = game_get_speed(gamespeed_fps) * seconds;
+			fade_per_frame = 1 / frames;
+			fade_goal = 0;
+			
+			next_line()
 		} else if command == "textbox" {
 			var arg1 = bool(arguments[1]);
 			textbox_visible = arg1;

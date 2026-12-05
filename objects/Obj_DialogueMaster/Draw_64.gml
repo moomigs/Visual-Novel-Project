@@ -1,4 +1,19 @@
-draw_set_alpha(255);
+//Draw fade effect
+if fade_goal != fade {
+	if fade_goal > fade {
+		fade = min(fade + fade_per_frame, fade_goal);
+	} else if fade_goal < fade {
+		fade = max(fade - fade_per_frame, fade_goal);
+	}
+}
+if fade > 0 {
+	draw_set_alpha(fade);
+	draw_set_colour(c_black);
+	draw_rectangle(-1, -1, display_get_gui_width() + 1, display_get_gui_height() + 1, false);
+}
+
+//
+draw_set_alpha(1);
 draw_set_colour(c_white);
 draw_set_valign(fa_top);
 draw_set_halign(fa_left)

@@ -1,4 +1,6 @@
 menuVisible = false;
+active = true;
+mouse_hovering = false;
 
 function click() {
 	if instance_exists(Obj_SettingsMenu) {

@@ -1,4 +1,5 @@
-
+if not active { return; }
+audio_play_sound(snd_click, 1, false);
 
 if instance_exists(Obj_MainMenuButton) and Obj_MainMenuButton.menuVisible {
 	exit;
@@ -7,6 +8,11 @@ if instance_exists(Obj_MainMenuButton) and Obj_MainMenuButton.menuVisible {
 
 
 if clicked == true {return;}
+
+active = false;
+with (Obj_MainMenuButton) { active = false; }
+with (Obj_Quit) { active = false; }
+
 clicked = true;
 with(Obj_MainTitle) {
 	audio_sound_gain(menu_music, 0, 3000);
