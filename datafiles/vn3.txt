@@ -72,7 +72,7 @@ textbox true
 c "Guys?"
 c "I..."
 
-set_position phoebe 0 -.3
+slide phoebe 0 -.3
 
 ct Phoebe walks up to me and gently grabs my face.
 
@@ -90,7 +90,7 @@ ct She walks back to Gordon.
 
 loop_sound m_su_turno
 
-set_position phoebe .33 -.3
+slide phoebe .33 -.3
 set_pose phoebe 0 2 0 2
 
 p "Great. He absorbed it."

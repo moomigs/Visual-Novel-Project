@@ -13,17 +13,47 @@ name r Rey
 stop_sound m_shooter_synthwave1 3
 pause 2
 
+new_character phoebe
+set_position phoebe .33 -.3
+set_pose phoebe 1 2 1 1
+set_scale phoebe 0.2125
+set_alpha phoebe 100 .2
+
 ct Phoebe and Gordon quietly sit down.
 c "Um... guys?"
+
+set_pose phoebe 0 0 0 2
+
 p "How much did we get?"
+
+set_pose phoebe 0 0 0 1
+
 g "Not much."
 g "Two runs, maybe."
+
+set_pose phoebe 0 1 0 2
+
 p "What do you think?"
+
+set_pose phoebe 0 0 0 1
+
 g "I don't think we have a choice."
+
+set_pose phoebe 0 0 0 2
+
 p "I agree."
+
+set_pose phoebe 0 0 0 1
+
 c "Look, I don't care about getting a cut, just..."
 ct They turn and face me.
+
+set_pose phoebe 0 2 0 2
+
 p "Yes?"
+
+set_pose phoebe 0 0 0 1
+
 c "I'm sorry. I didn't- it just... happened."
 g "You want a job?"
 c "Huh?"
@@ -31,11 +61,19 @@ c "Huh?"
 set_sound_volume m_piano_13 4
 loop_sound m_piano_13
 
+set_pose phoebe 0 1 0 2
+
 p "You're a Gem Holder now."
 p "Which means we want you on our crew."
 g "You're already a good fighter."
 g "Wouldn't make sense to leave you behind now."
+
+set_pose phoebe 0 2 0 2
+
 p "Equal cut."
+
+set_pose phoebe 0 0 0 1
+
 g "What do you say?"
 c "..."
 c "I..."
@@ -46,10 +84,18 @@ c "To go on adventures?"
 g "That's what a star runner does."
 c "I-I..."
 c "I have to ask my boss..."
+
+set_pose phoebe 0 0 0 3
+
 p "[font_italic]What?[/f]"
 g "Ahahaha!"
 g "I like this kid."
+
+set_pose phoebe 0 0 0 2
+
 p "Fine. But we leave tomorrow. So figure it out."
+
+set_alpha phoebe 0 .2
 
 node 1
 
@@ -97,45 +143,99 @@ dissolve spr_bg_shipday 2
 pause 2.2
 textbox true
 
+set_position phoebe -.33 -.3
+set_alpha phoebe 100 .2
+set_pose phoebe 1 1 1 1
+
 g "Well, look who's back!"
+
+set_pose phoebe 0 0 0 2
+
 p "Your boss let you go, huh?"
+
+set_pose phoebe 0 0 0 1
+
 c "Yeah."
 c "He's a good man."
+
+set_pose phoebe 0 0 0 2
+
 p "Good. I was worried about losing that Gem for good."
 g "You've got potential, kid. You shouldn't waste it here."
+
+set_pose phoebe 0 2 0 0
+
 p "Potential and a Galactic Gem."
 g "That too."
+
+set_pose phoebe 0 0 0 1
 
 loop_sound m_awakening_station
 
 ? "Excuse me."
+
+slide phoebe 0 -.3
+
 ct We turn to face a man dressed in a sharp suit.
 ? "Collins?"
 g "Who are you?"
+
+set_pose phoebe 0 2 0 2
+
 p "How did you find us?"
+
+set_pose phoebe 0 0 0 1
+
 ? "Apologies."
 f "My name is Fiber. I am the president of the West Republic."
 g "Hah!"
 g "We don't have time for jokes."
 f "No jokes. I'll link my credentials."
+
+set_pose phoebe 0 1 0 0
+
 p "..."
+
+set_pose phoebe 0 2 0 2
+
 p "Those are... impressive credentials."
+
+set_pose phoebe 0 0 0 1
+
 f "I am an artificial super-intelligence."
 f "This is one of my shells."
 g "Oh..."
 g "I'll never get used to these things looking human."
 f "I have reason to believe you have a lead on a Galactic Gem?"
+
+set_pose phoebe 0 0 0 2
+
 p "You're too late."
+
+set_pose phoebe 0 0 0 1
+
 g "Yeah. Collins absorbed it."
 f "Oh?"
 f "..."
 f "I have a proposition."
 p "..."
 g "You think we want to be government dogs?"
+
+set_pose phoebe 0 2 1 2
+
 p "What are you offering?"
+
+set_pose phoebe 0 0 0 1
+
 f "Leads. Full price for any Gem you find."
 ct Phoebe and Gordon share a glance.
+
+set_pose phoebe 0 0 0 2
+
 p "Why are you after Galactic Gems?"
+
+set_pose phoebe 0 0 0 1
+
 ct His face darkens.
 f "The galaxy is a dark place."
 f "Murder. Exploitation. Slavery."
@@ -147,28 +247,66 @@ g "..."
 c "I grew up here, and I've never feared pirates once."
 f "I wish to make the people of this nation-state, and the galaxy, feel safe."
 f "This is one avenue I'm pursuing."
+
+set_pose phoebe 0 0 0 2
+
 p "I feel like there's a catch."
+
+set_pose phoebe 0 0 0 1
+
 f "Only one catch."
+
+slide phoebe .2 -.3
+
 nar Cheery blue hair girl sprite
 f "This is Rey."
+
+set_pose phoebe 0 0 0 2
+
 p "You want us to take a robo with us."
+
+set_pose phoebe 0 0 0 1
+
 f "Rey will act as my interface with your crew."
 f "With her aboard, you get leads."
 g "It. With [font_italic]it[/f] aboard."
 f "I feel the designed personality makes her more hospitable."
 g "Hmph."
+
+set_pose phoebe 0 0 0 2
+
 p "Why not just send us a link?"
+
+set_pose phoebe 0 0 0 1
+
 f "Rey processes information for me in real time - and can act on my behalf."
 f "You may not always be able to contact me."
 f "Rey ensures I can still reach you."
+
+slide phoebe 0 -.3
+
+set_pose phoebe 0 1 0 0
+
 p "..."
+
+set_pose phoebe 0 2 0 2
+
 p "How good are these leads?"
+
+set_pose phoebe 0 0 0 1
+
 f “Sufficient.”
 f "I have great confidence in you."
 f "Finding a Galactic Gem is quite rare."
 f "Much rarer..."
 f "Is absorbing one."
+
+set_pose phoebe 0 1 0 2
+
 p "We'll give it a try."
+
+set_pose phoebe 0 0 0 1
+
 g "Oi, Phoebe..."
 f "That's all I ask."
 f "If you change your mind, simply drop Rey off on any inhabited planet."
@@ -179,17 +317,40 @@ f "Use your power wisely."
 
 stop_sound m_awakening_station 3
 
+slide phoebe -.33 -.3
+
 g "Phoebe! You're not letting a robo onto the ship, are you??"
+
+set_pose phoebe 0 0 0 1
+
 p "In fact I am."
+
+set_pose phoebe 0 2 0 2
+
 p "This may be the greatest opportunity we've ever gotten."
+
+set_pose phoebe 0 0 0 1
+
 g "You don't really trust that AI creep?"
+
+set_pose phoebe 0 0 0 2
+
 p "Hey, Rey."
 
 loop_sound m_shenanigans
 
+set_pose phoebe 0 0 0 1
+slide phoebe 0 -.3
+
 r "Yes!! Rey here!"
+
+set_pose phoebe 0 0 0 2
+
 p "Let's go. On the ship."
 g "Ugh!"
+
+set_alpha phoebe 0 .2
+
 ct The peculiar girl stops as she passes me.
 r "You're Collins?"
 r "Cooollins?"
@@ -199,6 +360,10 @@ c "It's my last name."
 r "Ohhh!"
 r "I don't have a last name!"
 c "Okay?"
+
+dissolve spr_black 2
+pause 2
+
 g "Now listen here, robo."
 r "Listening!"
 g "You go here. No bedroom."

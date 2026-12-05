@@ -148,6 +148,8 @@ c "He'll be smiling."
 g "..."
 c "We're close. I can give you the coordinates."
 
+set_alpha phoebe 0 .2
+
 textbox false
 
 stop_sound m_entering_the_void 2
