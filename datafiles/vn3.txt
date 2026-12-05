@@ -13,15 +13,33 @@ pause 4
 
 loop_sound m_alien_artifact
 
+new_character phoebe
+set_position phoebe .33 -.3
+set_pose phoebe 1 1 1 1
+set_scale phoebe 0.2125
+set_alpha phoebe 100 .2
+
 g "Is this it?"
+
+set_pose phoebe 0 2 0 2
+
 p "There's gotta be traps. This looks too easy."
+
+set_pose phoebe 0 0 0 1
+
 g "Hey kid?"
 c "Huh?"
 g "This is your first time seeing a Galactic Gem, right?"
 g "Would you like to do the honors?"
 c "Really?"
 g "Yeah, just go grab it. We'll be right here."
+
+set_pose phoebe 0 0 0 2
+
 p "Time to earn your ten percent."
+
+set_alpha phoebe 0 .2
+
 ct I walk toward the artifact.
 c "It's..."
 c "Beautiful."
@@ -43,19 +61,37 @@ ct The chamber is alive.
 
 textbox false
 pause 2
+
+set_pose phoebe 1 2 1 1
+set_alpha phoebe 100 .2
+
+pause 2
+
 textbox true
 
 c "Guys?"
 c "I..."
+
+set_position phoebe 0 -.3
+
 ct Phoebe walks up to me and gently grabs my face.
+
+set_pose phoebe 0 1 0 2
+
 p "Look up."
 c "Uh... okay."
 p "Can you hear and see okay?"
 c "Everything was fuzzy for a second, but I'm fine now."
+
+set_pose phoebe 0 2 0 1
+
 p "Okay."
 ct She walks back to Gordon.
 
 loop_sound m_su_turno
+
+set_position phoebe .33 -.3
+set_pose phoebe 0 2 0 2
 
 p "Great. He absorbed it."
 p "Well done, Gordon."
@@ -63,6 +99,9 @@ g "How was I supposed to know??"
 p "You could have picked anyone else in the city!"
 p "Do you know how much that thing was worth??"
 c "Hey, I feel kinda funny..."
+
+set_pose phoebe 0 0 0 3
+
 both "Shut up!"
 p "If you think you're still getting eight percent-!"
 g "Yeah you can forget about getting your five percent!"
