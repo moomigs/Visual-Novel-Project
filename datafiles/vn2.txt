@@ -5,26 +5,50 @@ dissolve spr_bg_shipnight 2
 
 ct I find the two star runners outside their ship.
 g "You showed up!"
+
+new_character phoebe
+set_position phoebe .33 -.3
+set_pose phoebe 1 2 1 1
+set_scale phoebe 0.2125
+set_alpha phoebe 100 .2
+
 p "Hmph. Why is he wearing that ridiculous thing?"
 g "Hey, now."
 g "Those are fighter's robes."
 g "Harder to fight in. Which is the point."
 g "Shows you have skill."
+
+set_pose phoebe 0 0 0 2
+
 p "What's important is that he has information."
+
+set_pose phoebe 0 1 0 0
+
 p "Don't you?"
 c "I know where the ruins are. Everyone around here does."
 c "I'm just the only one who's going to tell you."
 g "Don't mind her. Phoebe takes a long time to warm up to people."
 g "But we get along fine, don't we Phoebe?"
+
+set_pose phoebe 0 2 0 2
+
 p "Don't think I forgot you offered him ten percent."
 g "Come on, it's a Galactic Gem!"
 g "We can afford ten percent."
 c "A Galactic Gem??"
+
+set_pose phoebe 0 1 0 1
+
 p "That's right. We got a lead there's one in your local ruins."
 p "Even at ten percent, you'll make a killing."
 g "Assuming we find it."
+
+set_pose phoebe 0 2 0 2
+
 p "Let's stop wasting time."
 p "If he's lying, we turn around."
+
+set_alpha phoebe 0 .2
 
 dissolve spr_black 2
 pause 2
@@ -35,9 +59,17 @@ g "Here's where all the magic happens-"
 ct A laser bolt hits a spot next to Gordon.
 g "What the-?!"
 g "Are you trying to stun me, woman??"
-ct Phoebe holsters her pistol and folds her arms.
+ct Phoebe holsters her pistol.
+
+set_position phoebe -.33 -.3
+set_pose phoebe 1 2 1 2
+set_alpha phoebe 100 .2
+
 p "Which seat are you in right now?"
 g "Uhh, the pilot's seat...?"
+
+set_pose phoebe 0 0 0 1
+
 p "The [font_italic]captain's[/f] seat. I'm the captain. That's my seat."
 ct Gordon raises his hands in surrender and relinquishes the chair.
 g "Sheesh, alright, alright. Whatever you say."
@@ -46,14 +78,26 @@ g "You ever been in a spaceship before?"
 c "Not since I was a little kid."
 g "She's a beauty, ain't she?"
 g "Plenty of room for Phoebe and I. We got a couple guest rooms if you want to relax a little."
+
+set_pose phoebe 0 0 0 2
+
 p "He stays up here. We need directions."
 p "Kid. What's your name?"
 c "Collins."
+
+set_pose phoebe 0 1 0 1
+
 p "Collins. Just Collins?"
 c "Collins is fine."
+
+set_pose phoebe 0 2 0 2
+
 p "Whatever."
 p "Where are we going, Collins?"
 c "Head due west. It's a ways away."
+
+set_pose phoebe 0 0 0 1
+
 p "You got it."
 ct The ship raises into the air with a gentle hum, and takes off.
 g "You grow up on this planet?"
@@ -61,21 +105,39 @@ c "Mostly. I came here when I was seven."
 g "Really? Why'd your parents do that?"
 c "I don't have parents."
 g "Oh..."
+
+set_pose phoebe 0 0 0 2
+
 p "Nice one, Gordon."
 g "At least I'm trying to make conversation!"
+
+set_pose phoebe 0 0 0 1
+
 p "Keep trying."
 g "Alright..."
 g "..."
 g "They dead?"
+
+set_pose phoebe 0 0 0 3
+
 p "Gordon!!"
 g "What??"
+
+set_pose phoebe 0 0 0 2
+
 p "Are you the dumbest man alive?!"
 p "You don't just ask something like that!"
 g "I'm trying to get to know the kid!"
 c "Ahahaha!"
+
+set_pose phoebe 0 1 0 1
+
 ct The pair of star runners look at me with a puzzled stare.
 c "You two are funny."
 ct Phoebe raises an eyebrow at Gordon, who shrugs.
+
+set_pose phoebe 0 2 0 0
+
 g "Well, why'd you get into fighting, then?"
 c "I fight to hunt down a pirate."
 g "..."
