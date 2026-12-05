@@ -132,7 +132,7 @@ function next_line() {
 			
 			background_dissolving_final = arg_time*game_get_speed(gamespeed_fps);
 			background_dissolving = 0;
-		
+			
 			next_line();
 		} else if command == "fade_out" {
 			var seconds = real(arguments[1]);
