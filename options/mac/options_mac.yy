@@ -14,7 +14,7 @@
   "option_mac_copyright":"",
   "option_mac_disable_sandbox":false,
   "option_mac_display_cursor":true,
-  "option_mac_display_name":"BLANK GAME",
+  "option_mac_display_name":"STAR RUNNERS",
   "option_mac_enable_retina":true,
   "option_mac_enable_steam":false,
   "option_mac_icon_png":"${base_options_dir}/mac/icons/1024.png",
