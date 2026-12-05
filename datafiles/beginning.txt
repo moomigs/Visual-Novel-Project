@@ -188,6 +188,8 @@ pause 3
 loop_sound m_edge_of_the_galaxy
 dissolve spr_bg_bar1 2
 
+pause 2
+
 new_character phoebe
 set_position phoebe .33 -.3
 set_pose phoebe 1 2 1 2
