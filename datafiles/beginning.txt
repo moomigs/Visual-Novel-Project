@@ -6,16 +6,16 @@ play_sound m_in_legends
 
 background spr_bg_galaxy
 
-new_character phoebe
-set_position phoebe 0 -.3
-set_pose phoebe 1 1 1 1
-set_scale phoebe 0.25
-set_alpha phoebe 100 1
+#new_character phoebe
+#set_position phoebe 0 -.3
+#set_pose phoebe 1 1 1 1
+#set_scale phoebe 0.2125
+#set_alpha phoebe 100 1
 
 pause 6
 
-slide phoebe -.25 -.3
-set_pose phoebe 0 2 0 2
+#slide phoebe -.25 -.3
+#set_pose phoebe 0 2 0 2
 
 new_title title1 [#EEE7D7][font_crawl]In the Third Epoch there roamed throughout the galaxy[/f][/c]
 new_title title1_2 [#EEE7D7][font_crawl]men and women of renown in search of treasure and glory.[/f][/c]
@@ -188,16 +188,36 @@ pause 3
 loop_sound m_edge_of_the_galaxy
 dissolve spr_bg_bar1 2
 
-nar Phoebe and Gordon walk in
+new_character phoebe
+set_position phoebe .33 -.3
+set_pose phoebe 1 2 1 2
+set_scale phoebe 0.2125
+set_alpha phoebe 100 .2
+
+#slide phoebe -.25 -.3
+#set_pose phoebe 0 2 0 2
+
 ? "Are you sure this is the right place to ask around?"
+
+set_pose phoebe 0 0 1 1
+
 ? "Pretty dingy."
 ? "That's the point, Phoebe. Besides, not a bad place to grab a beer."
+
+set_pose phoebe 0 0 2 2
+
 p "Absolutely not."
+
+set_pose phoebe 0 0 1 1
+
 ct The pair of strangers walk up next to me.
 ct The cocky-looking man looks at me, then down at the blood, and back to his companion.
 ct He grins.
 ? "Told you."
 ? "Oi, bartender!"
+
+slide phoebe 0 -.3
+
 bar "What?"
 ? "Listen, we're not from around here."
 bar "Hmph."
@@ -207,17 +227,35 @@ bar "Hmph."
 bar "Get lost, star runners."
 ? "Okay, okay."
 ? "How about a drink?"
+
+set_pose phoebe 0 0 0 3
+
 p "[font_italic]No.[/f]"
+
+set_pose phoebe 0 0 0 1
+
 bar "We don't do business with your kind."
 ? "What kind is that?"
 bar "The pillaging kind."
 ? "Pillaging? Ehh???"
 ? "Where did you get that idea?"
+
+set_pose phoebe 0 0 0 2
+
 p "Let's go, Gordon."
+
+set_pose phoebe 0 0 0 1
+
 p "This room wants us gone."
 g "Come on, just one drink!"
+
+set_pose phoebe 0 0 2 2
+
 p "[font_italic]Let's go.[/f]"
 ct The two walk past me.
+
+set_alpha phoebe 0 .2
+
 c "Um...!"
 g "Hm?"
 c "Are you really star runners?"
