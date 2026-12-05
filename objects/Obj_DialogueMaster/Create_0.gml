@@ -295,23 +295,46 @@ function next_line() {
 			character.slide_y = arg_y;
 			
 			next_line();
+		} else if command == "ref_pose" {
+			var arg1 = arguments[1]; //character name
+			var arg2 = arguments[2]; //part
+			var arg3 = real(arguments[3]); //ref number
+			var arg4 = arguments[4]; //sprite name
+			
+			if not variable_global_exists("ref_pose") {
+				global.ref_pose = {
+					pose: {},
+					eyebrows: {},
+					eyes: {},
+					mouth: {},
+					extra: {}
+				};
+			}
+			
+			if !struct_exists(global.ref_pose[$ arg2], arg1) {
+				global.ref_pose[$ arg2][$ arg1] = [noone];
+			}
+			global.ref_pose[$ arg2][$ arg1][arg3] = arg4;
+			
+			next_line();
 		} else if command == "set_pose" {
 			var arg1 = arguments[1]; //character name
-			var pose = real(arguments[2]);
-			var eyebrows = real(arguments[3]);
-			var eyes = real(arguments[4]);
-			var mouth = real(arguments[5]);
+			
+			var pose = asset_get_index(global.ref_pose[$"pose"][$ arg1][real(arguments[2])]);
+			var eyebrows = asset_get_index(global.ref_pose[$"eyebrows"][$ arg1][real(arguments[3])]);
+			var eyes = asset_get_index(global.ref_pose[$"eyes"][$ arg1][real(arguments[4])]);
+			var mouth = asset_get_index(global.ref_pose[$"mouth"][$ arg1][real(arguments[5])]);
+			var extra = noone;
+			if array_length(arguments) > 6 {
+				extra = asset_get_index(global.ref_pose[$"extra"][$ arg1][real(arguments[6])]);
+			}
 			
 			var character = characters[$ arg1];
-			character.sprite_index = asset_get_index(pose);
-			
-			//var arg2 = arguments[2];
-			//var character = characters[$ arg1];
-			//if arg2 == "default" {
-			//	character.face = -1;
-			//} else {
-			//	character.face = asset_get_index(arg2);
-			//}
+			if pose { character.sprite_index = pose; }
+			if eyebrows { character.eyebrows = eyebrows; }
+			if eyes { character.eyes = eyes; }
+			if mouth { character.mouth = mouth; }
+			if extra { character.extra = extra; }
 			
 			next_line();
 		} else if command == "set_alpha" {
@@ -649,4 +672,7 @@ function unpause() {
 if variable_global_exists("game_settings") {
 	typist.in(text_speed * global.game_settings.sliders[$"Text speed"]*1.2+0.35, 1);
 	text_scale = global.game_settings.sliders[$"Font size"]*0.5 + 0.5;
+}
+if not variable_global_exists("dialogue_init") {
+	
 }

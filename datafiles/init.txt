@@ -21,3 +21,19 @@ name ct
 name nar Narrator
 name both Both
 name loc Local
+
+######PHOEBE POSE REFERENCES######
+
+ref_pose phoebe pose 1 spr_p_body_normal
+
+ref_pose phoebe eyebrows 1 spr_p_brows_normal
+ref_pose phoebe eyebrows 2 spr_p_brows_mad
+
+ref_pose phoebe eyes 1 spr_p_eyes_open
+ref_pose phoebe eyes 2 spr_p_eyes_closed
+
+ref_pose phoebe mouth 1 spr_p_mouth_normal
+ref_pose phoebe mouth 2 spr_p_mouth_talking
+ref_pose phoebe mouth 3 spr_p_mouth_mad
+
+#####################################

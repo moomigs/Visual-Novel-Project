@@ -8,12 +8,14 @@ background spr_bg_galaxy
 
 new_character phoebe
 set_position phoebe 0 -.3
-set_sprite phoebe spr_p_body_normal
-set_face phoebe spr_p_eyes_open
+set_pose phoebe 1 1 1 1
 set_scale phoebe 0.25
 set_alpha phoebe 100 1
 
 pause 6
+
+slide phoebe -.25 -.3
+set_pose phoebe 0 2 0 2
 
 new_title title1 [#EEE7D7][font_crawl]In the Third Epoch there roamed throughout the galaxy[/f][/c]
 new_title title1_2 [#EEE7D7][font_crawl]men and women of renown in search of treasure and glory.[/f][/c]

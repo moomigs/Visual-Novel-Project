@@ -32,7 +32,9 @@ function fullscreen(v) {
 	window_set_fullscreen(v);
 	if v {
 		display_set_gui_size(display_get_width(), display_get_height());
+		//window_set_size(display_get_width(), display_get_height());
 	} else {
 		display_set_gui_size(global.default_width, global.default_height);
+		window_set_size(global.default_width, global.default_height);
 	}
 }

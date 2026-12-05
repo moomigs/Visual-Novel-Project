@@ -1,11 +1,10 @@
 slide_x = 0;
 slide_y = 0;
 
-face = -1;
-//eyes
-//mouth
-//body
-//extra
+eyebrows = -1;
+eyes = -1;
+mouth = -1;
+extra = -1;
 
 image_alpha = 0;
 
